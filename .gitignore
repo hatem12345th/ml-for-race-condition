@@ -1,0 +1,36 @@
+# Byte-compiled / Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Datasets & model artifacts (keep directory structure via .gitkeep)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+results/*
+!results/.gitkeep
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.h5
+*.onnx
+*.ckpt
+
+# Notebooks & OS
+.ipynb_checkpoints/
+.DS_Store
+.env

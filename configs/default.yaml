@@ -1,0 +1,57 @@
+project:
+  name: ml-for-race-condition
+  track: track_a_code_lm_and_static_baseline
+  language_scope:
+    - c
+    - cpp
+  concurrency_models:
+    - openmp
+    - pthreads
+    - cwe362_cwe367
+  seed: 42
+
+paths:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  results_dir: results
+
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  deduplicate: true
+
+baseline:
+  tfidf_max_features: 5000
+  ngram_range: [1, 2]
+  classifier: random_forest
+  n_estimators: 200
+
+cnn:
+  max_vocab_size: 10000
+  min_freq: 2
+  max_length: 512
+  embed_dim: 64
+  num_filters: 64
+  kernel_sizes: [3, 5, 7]
+  dropout: 0.3
+  batch_size: 16
+  learning_rate: 1.0e-3
+  epochs: 10
+
+transformer:
+  model_name: microsoft/codebert-base
+  max_length: 512
+  batch_size: 16
+  grad_accum_steps: 1
+  learning_rate: 2.0e-5
+  warmup_ratio: 0.1
+  epochs: 5
+  weight_decay: 0.01
+  fp16: true
+
+hybrid:
+  platform: kaggle_or_colab
+  bundle_dir: results/cloud_bundle
+  bundle_archive: results/cloud_bundle.zip
+  cloud_results_dir: results/transformer
